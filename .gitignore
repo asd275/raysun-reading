@@ -44,3 +44,6 @@ RaysunAI-Workbench/local.properties
 .DS_Store
 Thumbs.db
 desktop.ini
+
+## Cloudflare wrangler ±¾µØ»º´æ
+.wrangler/
