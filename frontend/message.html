@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>消息 · Raysun AI</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  :root{
+    --bg:#fbfcfe; --card:#fff; --ink:#1b2b4b; --ink2:#5a6c8c; --line:#e6ecf5;
+    --brand:#2563eb; --brand2:#4f8df7;
+    --radius:16px; --shadow:0 8px 28px rgba(37,99,235,.08);
+  }
+  html,body{ background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; height:100%; overflow:hidden; }
+  .mask{ position:fixed; inset:0; background:var(--bg); z-index:40; display:flex; align-items:center; justify-content:center; color:var(--ink2); font-size:14px; }
+
+  /* ==== Raysun AI 加载动画（大头贴 v45 迁移 v137） ==== */
+  #raysunMask{position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#f6f9fd 0%,#eaf2fb 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;}
+  html.rt #raysunMask{opacity:1;visibility:visible;}
+  #raysunMask.out2{opacity:1;visibility:visible;}
+  #raysunImg{height:210px;display:flex;align-items:flex-end;}
+  #raysunImg img{width:200px;height:auto;display:block;opacity:0;transform:scale(.88) translateY(10px);filter:drop-shadow(0 6px 18px rgba(46,95,163,.18));transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.2);}
+  #raysunMask.go #raysunImg img{opacity:1;transform:scale(1) translateY(0);}
+  #raysunMask .rm-txt{margin-top:22px;font-size:13px;letter-spacing:3.5px;color:#8ea5c4;opacity:0;transform:translateY(6px);transition:opacity .45s ease .25s,transform .45s ease .25s;}
+  #raysunMask.go .rm-txt{opacity:1;transform:translateY(0);}
+  @keyframes raysunBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.015)}}
+  #raysunMask.breath #raysunImg img{animation:raysunBreath 2.6s ease-in-out infinite;}
+  #raysunMask.out{transition:opacity .3s ease,visibility .3s;opacity:0;visibility:hidden;}
+  @media(min-width:900px){#raysunImg{height:280px;}#raysunImg img{width:280px;}#raysunMask .rm-txt{font-size:16px;letter-spacing:5px;margin-top:30px;}}
+</style>
+<script>function pageUrl(n){return location.protocol==='file:'?(n==='index'?'index.html':n+'.html'):(n==='index'?'/':n);}</script>
+<link rel="preconnect" href="https://raysun-reading-d5gxx923460e3b723-1339311273.ap-shanghai.app.tcloudbase.com" crossorigin>
+<link rel="dns-prefetch" href="https://raysun-reading-d5gxx923460e3b723-1339311273.ap-shanghai.app.tcloudbase.com">
+<script>(function(){function _w(){['practice','generate','account'].forEach(function(fn){try{fetch('https://raysun-reading-d5gxx923460e3b723-1339311273.ap-shanghai.app.tcloudbase.com/'+fn,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'warmup'}),keepalive:true}).catch(function(){})}catch(e){}})}document.addEventListener('DOMContentLoaded',function(){setTimeout(_w,1500)})})();</script>
+<style id="rs-banner-guard">
+/* 消息横幅：非显示状态彻底隐藏，避免动画中断时露出半块（v284） */
+#rsBanner{
+  visibility:hidden;
+  transition:transform .3s cubic-bezier(.22,.9,.3,1), visibility 0s linear .32s !important;
+}
+#rsBanner.show{
+  visibility:visible;
+  transition:transform .3s cubic-bezier(.22,.9,.3,1), visibility 0s !important;
+}
+</style>
+<script id="rs-sw-off">
+/* 停用 Service Worker：直接拿服务器最新页面，杜绝旧版 */
+(function(){
+  try{ if (navigator.serviceWorker){ navigator.serviceWorker.getRegistrations().then(function(rs){ rs.forEach(function(r){ r.unregister(); }); }).catch(function(){}); } }catch(e){}
+  try{ if (window.caches && caches.keys){ caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); }).catch(function(){}); } }catch(e){}
+})();
+</script>
+</head>
+<body>
+<script>try{ if(sessionStorage.getItem('raysun_transit')){ sessionStorage.removeItem('raysun_transit'); document.documentElement.classList.add('rt'); } }catch(e){}</script>
+<div id="raysunMask" aria-hidden="true"><div id="raysunImg"><img src="mask-char.webp" alt=""></div><div class="rm-txt">Raysun AI</div></div>
+<script>
+/* Raysun AI 加载遮罩 + 跳转过渡 v137 */
+window.raysunNav = function(url, replace){
+  try{ sessionStorage.setItem('raysun_transit','1'); }catch(e){}
+  var m = document.getElementById('raysunMask');
+  if(m) m.classList.add('out2');
+  setTimeout(function(){ try{ if(replace){ location.replace(url); } else { location.href = url; } }catch(e){} }, 150);
+};
+(function(){
+  var m = document.getElementById('raysunMask');
+  if(!m) return;
+  if(document.documentElement.classList.contains('rt')){
+    m.classList.add('go');
+    setTimeout(function(){ m.classList.add('breath'); }, 1400);
+    window.addEventListener('load', function(){
+      setTimeout(function(){ m.classList.add('out'); }, 260);
+      setTimeout(function(){ if(m.parentNode) m.parentNode.removeChild(m); }, 620);
+    });
+  }
+})();
+</script>
+
+
+<div class="mask" id="mask">正在进入消息中心…</div>
+
+<script src="cdn/msg-ui.js?v=36"></script>
+<script>
+  var token = localStorage.getItem('raysun_token') || '';
+  var user = JSON.parse(localStorage.getItem('raysun_user') || '{}');
+  if(!token || !user || (user.role !== 'teacher' && user.role !== 'admin')){
+    location.replace(pageUrl('login'));
+  }
+
+  var maskEl = document.getElementById('mask');
+  if(maskEl) maskEl.style.display = 'none';
+
+  if(user.id){
+    document.title = '消息 · Raysun AI';
+    window.RaysunMsg.init({
+      env: 'raysun-reading-d5gxx923460e3b723',
+      apiBase: 'https://raysun-reading-d5gxx923460e3b723-1339311273.ap-shanghai.app.tcloudbase.com',
+      role: 'teacher',
+      pageMode: true,
+      user: {id: user.id, username: user.username, role: user.role},
+      getToken: function(){ return localStorage.getItem('raysun_token') || ''; }
+    });
+  }
+</script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    window.addEventListener('load', function(){
+      /* 已停用 Service Worker：不再注册 */
+    });
+    try{
+      navigator.serviceWorker.addEventListener('controllerchange', function(){ location.reload(); });
+    }catch(e){}
+  }
+</script>
+<script id="rs-version-beacon">(function(){try{
+  // 版本哨兵：每个标签页会话最多检查一次，且等页面彻底加载完再做，避免每条页面多一次网络请求
+  var CHECKED='rs_ver_checked';
+  if(sessionStorage.getItem(CHECKED)) return;
+  function run(){
+    setTimeout(function(){
+      fetch('/v.txt',{cache:'default'}).then(function(r){return r.ok?r.text():'';}).then(function(v){
+        v=String(v||'').trim(); if(!v) return;
+        var k='rs_asset_v', old=null;
+        try{ old=localStorage.getItem(k); }catch(e){}
+        try{ localStorage.setItem(k,v); }catch(e){}
+        try{ sessionStorage.setItem(CHECKED,'1'); }catch(e){}
+        if(old && old!==v){ location.reload(); }
+      }).catch(function(){});
+    }, 1500);
+  }
+  if(document.readyState==='complete') run();
+  else window.addEventListener('load', run, {once:true});
+}catch(e){}})();</script>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "01a83a0d6a9442d7b8b5f54174fd5bb7"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>

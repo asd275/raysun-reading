@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FileProvider 路径授权：应用私有目录更新包 + 公共下载目录更新包（供安装器/文件管理器读取） -->
+<paths>
+    <files-path name="update" path="raysun-update.apk" />
+    <external-path name="downloads" path="Download/" />
+</paths>

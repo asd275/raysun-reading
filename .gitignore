@@ -1,0 +1,46 @@
+# 忽略规则：密钥、构建产物、大文件、依赖
+# 目标：仓库只放源码与文档，音频/APK/密钥一律不入库
+
+## 密钥与凭据（绝不入库）
+.cf_oauth_tmp
+.cf_pages_token
+.cf_token
+.jwt_secret_new.txt
+SECRETS.md
+*.keystore
+*.jks
+.env
+.env.*
+!.env.example
+
+## 依赖
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+## 构建与产物
+out/
+incoming/
+release/
+backups/
+services/
+_cloud_pull/
+android/.gradle/
+android/**/build/
+android/local.properties
+RaysunAI-Workbench/.gradle/
+RaysunAI-Workbench/**/build/
+RaysunAI-Workbench/local.properties
+
+## 二进制
+*.apk
+*.aab
+*.zip
+*.mp3
+*.wav
+
+## 系统
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,18 @@
+{
+  "id": "raysun-reading",
+  "name": "Raysun Reading 智能阅读",
+  "short_name": "Raysun",
+  "description": "Raysun Reading 智能阅读与 AI 题库：阅读、刷题、AI 工作台",
+  "start_url": "/login.html",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#f6f9fd",
+  "theme_color": "#DDD5E6",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

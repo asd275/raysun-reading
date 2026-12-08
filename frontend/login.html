@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raysun Reading · 登录</title>
+<link rel="icon" type="image/png" href="favicon-64.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+  // API 基础地址
+  const API_BASE = 'https://raysun-reading-d5gxx923460e3b723-1339311273.ap-shanghai.app.tcloudbase.com';
+</script>
+<style>
+  :root{
+    --sun:#F7F3EA;
+    --sun-soft:#F0EBE0;
+    --card:#FFFEF9;
+    --ink:#332D24;
+    --ink-soft:#6E6350;
+    --line:#D9CFBE;
+    --accent:#5F7F4E;
+    --accent-bright:#9DB48A;
+    --accent-soft:#E6EDDD;
+    --shadow:rgba(92,72,38,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    font-family:"PingFang SC","MiSans","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+    background:var(--sun);
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:100vh;
+    padding:20px;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 背景装饰 */
+  body::before{
+    content:'';
+    position:fixed;
+    top:-20%;
+    right:-10%;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle,var(--accent-soft) 0%,transparent 70%);
+    opacity:.5;
+    pointer-events:none;
+  }
+  body::after{
+    content:'';
+    position:fixed;
+    bottom:-15%;
+    left:-10%;
+    width:400px;
+    height:400px;
+    background:radial-gradient(circle,rgba(200,138,45,.08) 0%,transparent 70%);
+    pointer-events:none;
+  }
+  .login-card{
+    position:relative;
+    width:100%;
+    max-width:400px;
+    background:var(--card);
+    border-radius:24px;
+    padding:48px 40px 40px;
+    box-shadow:0 24px 64px var(--shadow),0 2px 8px rgba(92,72,38,.06);
+    border:1px solid rgba(200,138,45,.12);
+  }
+  .brand{
+    text-align:center;
+    margin-bottom:36px;
+  }
+  .brand-logo{
+    margin:0 auto 16px;
+    width:clamp(96px,30vw,130px);
+  }
+  .brand-logo img{
+    width:100%;
+    height:auto;
+    display:block;
+  }
+  .brand-name{
+    font-family:"Songti SC","STSong","SimSun",serif;
+    font-size:22px;
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing:.5px;
+  }
+  .brand-sub{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin-top:6px;
+    letter-spacing:1px;
+  }
+  .form-group{
+    margin-bottom:20px;
+  }
+  .form-label{
+    display:block;
+    font-size:13px;
+    font-weight:500;
+    color:var(--ink-soft);
+    margin-bottom:8px;
+    letter-spacing:.5px;
+  }
+  .form-input{
+    width:100%;
+    padding:14px 16px;
+    font-size:15px;
+    font-family:"PingFang SC","MiSans","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:var(--sun);
+    border:1.5px solid var(--line);
+    border-radius:12px;
+    outline:none;
+    transition:all .25s ease;
+  }
+  .form-input:focus{
+    border-color:var(--accent);
+    background:var(--card);
+    box-shadow:0 0 0 4px rgba(95,127,78,.1);
+  }
+  .form-input::placeholder{
+    color:var(--ink-soft);
+    opacity:.5;
+  }
+  .password-wrap{
+    position:relative;
+  }
+  .toggle-pwd{
+    position:absolute;
+    right:14px;
+    top:50%;
+    transform:translateY(-50%);
+    background:none;
+    border:none;
+    cursor:pointer;
+    color:var(--ink-soft);
+    padding:4px;
+    opacity:.6;
+    transition:opacity .2s;
+  }
+  .toggle-pwd:hover{opacity:1;}
+  .login-btn{
+    width:100%;
+    padding:15px;
+    margin-top:8px;
+    font-size:16px;
+    font-weight:600;
+    font-family:"PingFang SC","MiSans","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
+    color:#fff;
+    background:linear-gradient(135deg,var(--accent) 0%,#4A6B3A 100%);
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    transition:all .25s ease;
+    box-shadow:0 6px 20px rgba(95,127,78,.25);
+    letter-spacing:2px;
+  }
+  .guest-btn{
+  width:100%; margin-top:12px; padding:13px 18px; border-radius:999px; cursor:pointer;
+  border:1px solid rgba(59,158,255,.28); background:rgba(59,158,255,.08);
+  color:#2F83EA; font-size:14px; font-weight:600; font-family:inherit;
+  transition:background .15s ease;
+}
+.guest-btn:hover{ background:rgba(59,158,255,.14); }
+.guest-btn:disabled{ opacity:.6; cursor:not-allowed; }
+.login-btn:hover{
+    transform:translateY(-1px);
+    box-shadow:0 10px 28px rgba(95,127,78,.35);
+  }
+  .login-btn:active{
+    transform:translateY(0);
+  }
+  .login-btn:disabled{
+    opacity:.6;
+    cursor:not-allowed;
+    transform:none;
+  }
+  .error-msg{
+    background:rgba(200,60,60,.08);
+    border:1px solid rgba(200,60,60,.2);
+    color:#B33A3A;
+    padding:10px 14px;
+    border-radius:10px;
+    font-size:13px;
+    margin-bottom:16px;
+    display:none;
+    animation:shake .4s ease;
+  }
+  .error-msg.show{display:block;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-6px);}
+    75%{transform:translateX(6px);}
+  }
+  .footer{
+    text-align:center;
+    margin-top:28px;
+    font-size:12px;
+    color:var(--ink-soft);
+    opacity:.7;
+  }
+  .footer a{
+    color:var(--accent);
+    text-decoration:none;
+  }
+  /* 加载动画 */
+  .spinner{
+    display:inline-block;
+    width:18px;
+    height:18px;
+    border:2px solid rgba(255,255,255,.3);
+    border-top-color:#fff;
+    border-radius:50%;
+    animation:spin .7s linear infinite;
+    vertical-align:middle;
+    margin-right:8px;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  /* 响应式 */
+  @media(max-width:480px){
+    .login-card{padding:36px 24px 32px;}
+    .brand-name{font-size:20px;}
+  }
+</style>
+<script>function pageUrl(n){return location.protocol==='file:'?(n==='index'?'index.html':n+'.html'):(n==='index'?'/':n);}</script>
+<link rel="preconnect" href="https://raysun-reading-d5gxx923460e3b723-1339311273.ap-shanghai.app.tcloudbase.com" crossorigin>
+<link rel="dns-prefetch" href="https://raysun-reading-d5gxx923460e3b723-1339311273.ap-shanghai.app.tcloudbase.com">
+
+
+
+<style id="rs-login-skin">
+/* ===== Raysun 登录页视觉统一（纯覆盖）===== */
+:root{
+  --sun:#EAF1FD; --sun-soft:#E6EFFC;
+  --card:rgba(255,255,255,.62);
+  --ink:#232A3D; --ink-soft:#5F6B85;
+  --line:rgba(59,158,255,.16);
+  --accent:#2F83EA; --accent-bright:#5FB4FF;
+  --accent-soft:rgba(59,158,255,.12);
+  --shadow:rgba(70,50,140,.16);
+}
+body{
+  background:
+    radial-gradient(1200px 520px at 14% -10%, #FBFDFF 0%, rgba(251,253,255,0) 62%),
+    radial-gradient(900px 460px at 86% 4%, #E4F0FF 0%, rgba(228,240,255,0) 58%),
+    linear-gradient(168deg,#F2F7FF 0%, #EAF1FD 45%, #E6EEFC 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+}
+/* 装饰光斑：暖色改冷色 */
+body::before, body::after{ filter:hue-rotate(0deg); }
+
+.login-card{
+  background:rgba(255,255,255,.62);
+  border-radius:28px;
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:0 18px 50px rgba(70,50,140,.16), inset 0 1px 0 rgba(255,255,255,.96);
+  -webkit-backdrop-filter:blur(26px) saturate(180%);
+  backdrop-filter:blur(26px) saturate(180%);
+}
+.brand-name{ color:var(--ink); }
+.brand-sub{ color:var(--ink-soft); }
+
+.form-input{
+  border-radius:16px !important;
+  border:1px solid rgba(59,158,255,.18) !important;
+  background:rgba(255,255,255,.86) !important;
+  box-shadow:inset 0 1px 2px rgba(70,50,140,.04);
+  padding:13px 15px !important;
+}
+.form-input:focus{
+  border-color:var(--accent) !important;
+  box-shadow:0 0 0 4px rgba(59,158,255,.15) !important;
+  background:#fff !important;
+}
+.login-btn{
+  border-radius:999px !important;
+  background:linear-gradient(135deg,#4FA9FF,#2F83EA) !important;
+  box-shadow:0 10px 26px rgba(59,158,255,.34) !important;
+  letter-spacing:2px;
+}
+.login-btn:active{ transform:translateY(1px); }
+.error-msg{
+  background:rgba(239,68,68,.10) !important;
+  color:#b91c1c !important;
+  border-radius:14px !important;
+}
+</style>
+<style id="rs-login-paper">
+/* ===== 登录页：纸感 ===== */
+:root{
+  --sun:#f7f2e6; --sun-soft:#efe8d8; --card:#fffdf7;
+  --ink:#2b2a26; --ink-soft:#6b5f4c; --line:#e7dcc7;
+  --accent:#8c4a2f; --accent-bright:#b07a5c; --accent-soft:#f4e9df;
+  --shadow:rgba(90,70,40,.18);
+  --paper-zh:"Songti SC","STSong","SimSun",serif;
+  --paper-en:"Lora",Georgia,serif;
+  --paper-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.62' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='0.07'/%3E%3C/svg%3E");
+}
+html{ background:#f7f2e6; }
+body{
+  background:
+    radial-gradient(900px 420px at 85% -8%, rgba(210,190,155,.20), transparent 62%),
+    #f7f2e6 !important;
+  font-family:var(--paper-zh) !important;
+}
+body::before{
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:var(--paper-grain);
+}
+/* 卡片 */
+.login-card{
+  position:relative; z-index:1;
+  background-color:var(--card) !important;
+  background-image:var(--paper-grain) !important;
+  border:1px solid var(--line) !important;
+  border-radius:16px !important;
+  box-shadow:inset 0 1px 0 #fffdf7, 0 18px 40px -26px rgba(90,70,40,.65) !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+/* 品牌 */
+.brand-name{ color:#8c4a2f !important; font-family:var(--paper-zh) !important; }
+.brand-sub{ color:#8a7a5f !important; font-family:var(--paper-zh) !important; }
+/* 表单 */
+.form-label{ color:#6b5f4c !important; font-family:var(--paper-zh) !important; }
+.form-input{
+  border-radius:10px !important;
+  border:1px solid var(--line) !important;
+  background:#fffdf7 !important;
+  color:var(--ink) !important;
+  box-shadow:inset 0 1px 2px rgba(120,95,55,.06) !important;
+  font-family:var(--paper-en) !important;
+}
+.form-input:focus{
+  border-color:var(--accent) !important;
+  box-shadow:0 0 0 3px rgba(140,74,47,.14) !important;
+  background:#fff !important;
+}
+/* 按钮 */
+.login-btn{
+  border-radius:9px !important;
+  background:var(--accent) !important;
+  background-image:none !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2), 0 8px 18px -12px rgba(140,74,47,.9) !important;
+  font-family:var(--paper-zh) !important;
+  letter-spacing:.08em !important;
+}
+.login-btn:hover{ box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 12px 24px -14px rgba(140,74,47,.9) !important; }
+.guest-btn{
+  border-radius:9px !important;
+  background:#fffdf7 !important;
+  border:1px solid var(--line) !important;
+  color:#7a3f27 !important;
+  font-family:var(--paper-zh) !important;
+}
+.guest-btn:hover{ background:#f8f3e8 !important; }
+.footer, .error-msg{ font-family:var(--paper-zh) !important; }
+.footer{ color:#8a7a5f !important; }
+</style>
+<script id="rs-sw-off">
+/* 停用 Service Worker：每次打开都直接拿服务器最新页面，杜绝旧版 */
+(function(){
+  try{
+    if (navigator.serviceWorker){
+      navigator.serviceWorker.getRegistrations().then(function(rs){
+        rs.forEach(function(r){ r.unregister(); });
+      }).catch(function(){});
+    }
+  }catch(e){}
+  try{
+    if (window.caches && caches.keys){
+      caches.keys().then(function(ks){ ks.forEach(function(k){ caches.delete(k); }); }).catch(function(){});
+    }
+  }catch(e){}
+})();
+</script>
+</head>
+<body>
+<style>
+/* ===== Raysun 加载遮罩 v45 ===== */
+#raysunMask{position:fixed;inset:0;z-index:99999;background:linear-gradient(180deg,#f6f9fd 0%,#eaf2fb 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;visibility:hidden;}
+html.rt #raysunMask{opacity:1;visibility:visible;}
+#raysunMask.out2{opacity:1;visibility:visible;}
+#raysunImg{height:210px;display:flex;align-items:flex-end;}
+#raysunImg img{width:200px;height:auto;display:block;opacity:0;transform:scale(.88) translateY(10px);filter:drop-shadow(0 6px 18px rgba(46,95,163,.18));transition:opacity .45s ease,transform .45s cubic-bezier(.2,.9,.3,1.2);}
+#raysunMask.go #raysunImg img{opacity:1;transform:scale(1) translateY(0);}
+#raysunMask .rm-txt{margin-top:22px;font-size:13px;letter-spacing:3.5px;color:#8ea5c4;opacity:0;transform:translateY(6px);transition:opacity .45s ease .25s,transform .45s ease .25s;}
+#raysunMask.go .rm-txt{opacity:1;transform:translateY(0);}
+@keyframes raysunBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.015)}}
+#raysunMask.breath #raysunImg img{animation:raysunBreath 2.6s ease-in-out infinite;}
+#raysunMask.out{transition:opacity .3s ease,visibility .3s;opacity:0;visibility:hidden;}
+@media (min-width:820px){
+  #raysunImg{height:280px;}
+  #raysunImg img{width:280px;}
+  #raysunMask .rm-txt{font-size:16px;letter-spacing:5px;margin-top:30px;}
+}
+</style><script>
+/* Raysun 加载遮罩点亮 v45 */
+(function(){
+  try{
+    var pn = (location.pathname.split('/').pop() || '').replace(/\.html$/,'');
+    var isIdx = pn === '' || pn === '/' || pn === 'index';
+    if(!isIdx && sessionStorage.getItem('raysun_transit')){
+      sessionStorage.removeItem('raysun_transit');
+      document.documentElement.classList.add('rt');
+    }
+  }catch(e){}
+})();
+</script><div id="raysunMask" aria-hidden="true">
+  <div id="raysunImg"><img src="mask-char.webp" alt=""></div>
+  <div class="rm-txt">Raysun AI</div>
+</div><script>
+/* Raysun 加载遮罩逻辑 v45 */
+(function(){
+  var mask = document.getElementById('raysunMask');
+  var started = false;
+  function kick(){
+    if (started) return; started = true;
+    mask.classList.add('go');
+    setTimeout(function(){ mask.classList.add('breath'); }, 1400);
+    window.addEventListener('load', function(){
+      setTimeout(function(){ mask.classList.add('out'); }, 260);
+      setTimeout(function(){ if (mask.parentNode) mask.parentNode.removeChild(mask); }, 620);
+    });
+  }
+  if (document.documentElement.classList.contains('rt')){ kick(); }
+  window.raysunNav = function(url, replace){
+    try{ sessionStorage.setItem('raysun_transit','1'); }catch(e){}
+    mask.classList.add('out2');
+    setTimeout(function(){
+      try{ if (replace){ location.replace(url); } else { location.href = url; } }catch(e){}
+    }, 150);
+  };
+})();
+</script>
+
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-logo"><img src="logo-256.png" alt="Raysun Reading"></div>
+      <div class="brand-name">Raysun Reading</div>
+      <div class="brand-sub">AI 题库 · 智能学习</div>
+    </div>
+
+    <div class="error-msg" id="errorMsg">账号或密码错误，请重试</div>
+
+    <form id="loginForm" autocomplete="off">
+      <div class="form-group">
+        <label class="form-label" for="username">账号</label>
+        <input type="text" id="username" class="form-input" placeholder="请输入账号" autocomplete="username" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">密码</label>
+        <div class="password-wrap">
+          <input type="password" id="password" class="form-input" placeholder="请输入密码" autocomplete="current-password" required>
+          <button type="button" class="toggle-pwd" id="togglePwd" aria-label="显示密码">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <button type="submit" class="login-btn" id="loginBtn">登 录</button>
+        <button type="button" class="guest-btn" id="guestBtn">先随便逛逛（游客体验）</button>
+    </form>
+
+    <div class="footer">
+      © 2026 Raysun Reading · 仅限授权用户使用
+    </div>
+  </div>
+
+<script>
+(function(){
+  const form = document.getElementById('loginForm');
+  const usernameInput = document.getElementById('username');
+  const passwordInput = document.getElementById('password');
+  const loginBtn = document.getElementById('loginBtn');
+  const errorMsg = document.getElementById('errorMsg');
+  const togglePwd = document.getElementById('togglePwd');
+
+  // 显示/隐藏密码
+  togglePwd.addEventListener('click', function(){
+    const type = passwordInput.type === 'password' ? 'text' : 'password';
+    passwordInput.type = type;
+  });
+
+  // API 配置
+  const LOGIN_API = API_BASE + '/login';
+
+  // 记住已登录账号（供「切换账号」使用）
+  window.__rememberAccount = function(u, t){
+    try{
+      if(!u || !u.username || !t) return;
+      var KEY='raysun_accounts';
+      var list = JSON.parse(localStorage.getItem(KEY) || '[]') || [];
+      list = list.filter(function(x){ return x.username !== u.username; });
+      list.unshift({ username:u.username, nickname:u.nickname||'', role:u.role||'', token:t });
+      localStorage.setItem(KEY, JSON.stringify(list.slice(0,6)));
+    }catch(e){}
+  };
+
+  // 游客体验：向 login 云函数要一个受限 token，直接进入首页
+(function(){
+  var gb = document.getElementById('guestBtn');
+  if (!gb) return;
+  gb.addEventListener('click', async function(){
+    gb.disabled = true;
+    var old = gb.textContent;
+    gb.textContent = '正在进入…';
+    try{
+      var res = await fetch(API_BASE + '/login', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ action:'guest' })
+      });
+      var j = await res.json();
+      if (j && j.body){ try{ j = JSON.parse(j.body); }catch(e){} }
+      if (j && j.success && j.token){
+        
+
+localStorage.setItem('raysun_token', j.token);
+        localStorage.setItem('raysun_user', JSON.stringify(j.user || {}));
+    try{ if (window.__rememberAccount) window.__rememberAccount(j.user || {}, j.token); }catch(e){}
+        location.replace(pageUrl('index'));
+      } else {
+        gb.disabled = false; gb.textContent = old;
+        var err = document.getElementById('errorMsg');
+        if (err){ err.textContent = (j && j.message) || '游客入口暂时不可用'; err.style.display = 'block'; }
+      }
+    }catch(e){
+      gb.disabled = false; gb.textContent = old;
+      var err2 = document.getElementById('errorMsg');
+      if (err2){ err2.textContent = '网络异常，请重试'; err2.style.display = 'block'; }
+    }
+  });
+})();
+
+form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value;
+
+    if(!username || !password){
+      showError('请输入账号和密码');
+      return;
+    }
+
+    setLoading(true);
+    hideError();
+
+    try{
+      // 调用 TCB 云函数登录
+      const result = await callLoginFunction(username, password);
+
+      if(result.success && result.token){
+        // 保存 token 和用户信息
+        localStorage.setItem('raysun_token', result.token);
+        localStorage.setItem('raysun_user', JSON.stringify(result.user || {username}));
+    try{ if (window.__rememberAccount) window.__rememberAccount(result.user || {username: username}, result.token); }catch(e){}
+        // 按角色分流：教师→教师工作台，管理员→管理后台，学生/其他→AI 学习
+        const role = (result.user && result.user.role) || '';
+        const dest = role === 'teacher' ? pageUrl('teacher') : (role === 'admin' ? pageUrl('admin') : pageUrl('ai-quiz'));
+        // 登录成功直接进入对应页面（replace：历史中不残留登录页）
+        raysunNav(dest, true);
+      } else {
+        showError(result.message || '登录失败，请重试');
+      }
+    }catch(err){
+      console.error('登录错误:', err);
+      // 兜底：token 已写入说明登录其实成功了，直接进对应页面
+      var tk = '';
+      try{ tk = localStorage.getItem('raysun_token') || ''; }catch(e){}
+      if (tk){
+        var uu = {};
+        try{ uu = JSON.parse(localStorage.getItem('raysun_user') || '{}'); }catch(e){}
+        var rl = (uu && uu.role) || '';
+        var dst = rl === 'teacher' ? pageUrl('teacher') : (rl === 'admin' ? pageUrl('admin') : pageUrl('ai-quiz'));
+        if (window.raysunNav) window.raysunNav(dst, true); else location.replace(dst);
+        return;
+      }
+      showError('网络错误，请稍后重试');
+    }finally{
+      setLoading(false);
+    }
+  });
+
+  // 调用登录 API
+  async function callLoginFunction(username, password){
+    const res = await fetch(LOGIN_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({username, password})
+    });
+    return await res.json();
+  }
+
+  function showError(msg){
+    errorMsg.textContent = msg;
+    errorMsg.classList.add('show');
+  }
+  function hideError(){
+    errorMsg.classList.remove('show');
+  }
+  function setLoading(loading){
+    loginBtn.disabled = loading;
+    loginBtn.innerHTML = loading ? '<span class="spinner"></span>登录中...' : '登 录';
+  }
+
+  // 已登录则按角色直接进入对应页面
+  if(localStorage.getItem('raysun_token')){
+    const saved = JSON.parse(localStorage.getItem('raysun_user') || '{}');
+    const r = (saved && saved.role) || '';
+    const dest = r === 'teacher' ? pageUrl('teacher') : (r === 'admin' ? pageUrl('admin') : pageUrl('ai-quiz'));
+    raysunNav(dest, true);
+  }
+})();
+</script>
+<script>
+/* ===== Raysun 页面预热 v47：空闲时串行预热导航目标页（走 sw 缓存/HTTP 缓存），首次跳转秒开 ===== */
+(function(){
+  if (window.__raysunWarm) return; window.__raysunWarm = true;
+  var cur = (location.pathname.replace(/^\//,'').replace(/\.html$/,'') || 'index');
+  var targets = ['ai-quiz','practice','teacher','admin'].filter(function(t){ return t !== cur; });
+  if (!targets.length) return;
+  var idle = window.requestIdleCallback || function(cb){ setTimeout(cb, 2500); };
+  idle(function(){
+    var i = 0;
+    function next(){
+      if (i >= targets.length) return;
+      var t = targets[i++];
+      fetch('/' + t, { cache: 'no-cache' }).catch(function(){}).finally(next);  // 一次一个，串行，不抢带宽
+    }
+    next();
+  });
+})();
+</script>
+<script id="rs-version-beacon">(function(){try{
+  // 版本哨兵：每个标签页会话最多检查一次，且等页面彻底加载完再做，避免每条页面多一次网络请求
+  var CHECKED='rs_ver_checked';
+  if(sessionStorage.getItem(CHECKED)) return;
+  function run(){
+    setTimeout(function(){
+      fetch('/v.txt',{cache:'default'}).then(function(r){return r.ok?r.text():'';}).then(function(v){
+        v=String(v||'').trim(); if(!v) return;
+        var k='rs_asset_v', old=null;
+        try{ old=localStorage.getItem(k); }catch(e){}
+        try{ localStorage.setItem(k,v); }catch(e){}
+        try{ sessionStorage.setItem(CHECKED,'1'); }catch(e){}
+        if(old && old!==v){ location.reload(); }
+      }).catch(function(){});
+    }, 1500);
+  }
+  if(document.readyState==='complete') run();
+  else window.addEventListener('load', run, {once:true});
+}catch(e){}})();</script>
+</body>
+</html>

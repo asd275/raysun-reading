@@ -1,0 +1,26 @@
+{
+  "hash": "8f7a5893f74c90a8d9e87218c511c1d596c0de3c7b472db1f6f9c7abc74ec704",
+  "symbols": {
+    "action:set_title": "处理 action set_title",
+    "action:set_summary": "处理 action set_summary",
+    "action:remove_answers": "处理 action remove_answers",
+    "action:edit_item": "处理 action edit_item",
+    "action:edit_options": "处理 action edit_options",
+    "action:add_item": "处理 action add_item",
+    "action:delete_item": "处理 action delete_item",
+    "action:send_message": "处理 action send_message",
+    "action:latest": "处理 action latest",
+    "action:chat": "处理 action chat",
+    "action:send": "处理 action send",
+    "action:student": "处理 action student",
+    "action:memory": "处理 action memory",
+    "action:memoryClear": "处理 action memoryClear",
+    "action:paper": "处理 action paper",
+    "action:balance": "处理 action balance",
+    "action:usage": "处理 action usage"
+  },
+  "files": [
+    "cloudfunctions/workbench/index.js"
+  ],
+  "at": "2026-11-06T15:09:58.927Z"
+}

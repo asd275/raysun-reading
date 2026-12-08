@@ -1,0 +1,30 @@
+{
+  "hash": "e3398866f5c458873a543bf8f4d940272df93d39fdbdf20b2cd6b65c0c11b047",
+  "symbols": {
+    "action:adminClassStats": "调用 action adminClassStats",
+    "action:adminListUsers": "调用 action adminListUsers",
+    "action:adminOcr": "调用 action adminOcr",
+    "action:adminCreateUsers": "调用 action adminCreateUsers",
+    "action:adminRenameUser": "调用 action adminRenameUser",
+    "action:adminUpdateUser": "调用 action adminUpdateUser",
+    "action:adminSetClass": "调用 action adminSetClass",
+    "action:adminCreateUser": "调用 action adminCreateUser",
+    "action:adminResetPassword": "调用 action adminResetPassword",
+    "action:adminDeleteUser": "调用 action adminDeleteUser",
+    "action:warmup": "调用 action warmup",
+    "action:teacherMemoryOverview": "调用 action teacherMemoryOverview",
+    "action:teacherPracticeOverview": "调用 action teacherPracticeOverview",
+    "action:teacherSetStage": "调用 action teacherSetStage",
+    "action:teacherOverview": "调用 action teacherOverview",
+    "action:teacherSummary": "调用 action teacherSummary",
+    "action:teacherWeakness": "调用 action teacherWeakness",
+    "action:teacherQuestions": "调用 action teacherQuestions",
+    "action:teacherStudentPractice": "调用 action teacherStudentPractice",
+    "action:teacherMyClasses": "调用 action teacherMyClasses"
+  },
+  "files": [
+    "frontend/admin.html",
+    "frontend/teacher.html"
+  ],
+  "at": "2026-11-06T15:09:58.199Z"
+}

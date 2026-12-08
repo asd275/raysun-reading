@@ -1,0 +1,10 @@
+{
+  "name": "practice",
+  "version": "1.0.0",
+  "description": "Raysun 每日刷题：智能组卷、题库判分、错题间隔重刷、打卡与升降级提示",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

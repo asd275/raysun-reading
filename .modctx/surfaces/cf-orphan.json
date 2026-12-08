@@ -1,0 +1,11 @@
+{
+  "hash": "7d7fde22832c245b6c8be618094dd199d0470db091f362e1751524229b5f7bcd",
+  "symbols": {
+    "action:query": "处理 action query"
+  },
+  "files": [
+    "cloudfunctions/kpgen/index.js",
+    "cloudfunctions/websearch/index.js"
+  ],
+  "at": "2026-11-06T15:09:59.160Z"
+}

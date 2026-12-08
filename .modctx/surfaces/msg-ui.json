@@ -1,0 +1,21 @@
+{
+  "hash": "e8f18f414c89b70a289679eb39d1e08d79b21aba0c9afd5587ff7f820b7e1da8",
+  "symbols": {
+    "action:getTicket": "处理 action getTicket",
+    "action:students": "处理 action students",
+    "action:myClasses": "处理 action myClasses",
+    "action:send": "处理 action send",
+    "action:threads": "处理 action threads",
+    "action:messages": "处理 action messages",
+    "action:markRead": "处理 action markRead",
+    "action:delete": "处理 action delete",
+    "action:withdraw": "处理 action withdraw",
+    "action:inbox": "处理 action inbox",
+    "global:RaysunMsg": "全局组件 RaysunMsg"
+  },
+  "files": [
+    "cloudfunctions/notice/index.js",
+    "frontend/cdn/msg-ui.js"
+  ],
+  "at": "2026-11-06T15:09:58.353Z"
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>教材同步 · Raysun</title>
+<link rel="icon" href="favicon-64.png">
+<style>
+  :root{
+    --sun:#F7F3EA; --card:#FFFEF9; --ink:#332D24; --soft:#6E6350;
+    --line:#E8DEC8; --accent:#5F7F4E; --accent-soft:#E9F0E2; --faint:#A89B86;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    background:var(--sun); color:var(--ink);
+    font-family:"Songti SC","Noto Serif SC",Songti,serif;
+    padding:20px 22px 60px;
+  }
+  a{color:inherit;}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+  .back{
+    text-decoration:none;color:var(--accent);font-size:14px;
+    border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--card);
+  }
+  h1{font-size:26px;font-weight:600;}
+  .sub{font-size:13px;color:var(--soft);margin-top:4px;}
+  .books{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 22px;}
+  .book-chip{
+    text-decoration:none;font-size:13px;color:var(--soft);
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--card);
+  }
+  .book-chip.active{color:#fff;background:var(--accent);border-color:var(--accent);}
+  .book{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:18px;}
+  .book h2{font-size:19px;margin-bottom:4px;}
+  .book .meta{font-size:12px;color:var(--faint);margin-bottom:14px;}
+  .unit{border-top:1px dashed rgba(232,222,200,.9);padding-top:14px;margin-top:14px;}
+  .unit h3{font-size:15px;color:var(--accent);margin-bottom:8px;}
+  .lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;}
+  .lesson{
+    display:block;text-decoration:none;border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;background:#fff;
+  }
+  .lesson:active{transform:translateY(1px);}
+  .lesson .t{font-size:14px;color:var(--ink);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .lesson .k{font-size:11px;color:var(--faint);margin-top:3px;display:block;}
+  .status{font-size:14px;color:var(--soft);padding:30px 0;text-align:center;}
+  .status.error{color:#a0472b;}
+</style>
+</head>
+<body>
+  <div class="top">
+    <a class="back" href="/">← 返回目录</a>
+    <div>
+      <h1>教材同步</h1>
+      <div class="sub" id="sub">北师大版高中英语 · 7 册</div>
+    </div>
+  </div>
+
+  <div class="books" id="books"></div>
+  <div id="list"><div class="status">正在加载教材目录…</div></div>
+
+<script>
+(function(){
+  var BASE = 'https://raysun-audio-1339311273.cos.ap-beijing.myqcloud.com/content/';
+  var booksEl = document.getElementById('books');
+  var listEl = document.getElementById('list');
+  var subEl = document.getElementById('sub');
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  fetch(BASE + 'textbook/index.json?v=' + Date.now(), {cache:'no-store'})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(render)
+    .catch(function(e){
+      listEl.innerHTML = '<div class="status error">教材目录加载失败：' + esc(e.message) + '</div>';
+    });
+
+  function render(data){
+    var books = data.books || [];
+    var total = data.total_lessons || 0;
+    subEl.textContent = '北师大版高中英语 · ' + books.length + ' 册 · ' + total + ' 篇';
+    listEl.innerHTML = '';
+    booksEl.innerHTML = '';
+
+    books.forEach(function(b, i){
+      var chip = document.createElement('a');
+      chip.className = 'book-chip' + (i === 0 ? ' active' : '');
+      chip.href = '#book-' + b.code;
+      chip.textContent = b.name;
+      chip.addEventListener('click', function(){
+        Array.prototype.forEach.call(booksEl.children, function(c){ c.classList.remove('active'); });
+        chip.classList.add('active');
+      });
+      booksEl.appendChild(chip);
+
+      var sec = document.createElement('section');
+      sec.className = 'book';
+      sec.id = 'book-' + b.code;
+      var html = '<h2>' + esc(b.name) + '</h2>' +
+                 '<div class="meta">' + esc(b.code) + ' · ' + (b.unit_count || 0) + ' 个单元 · ' + (b.lesson_count || 0) + ' 篇</div>';
+      (b.units || []).forEach(function(u){
+        html += '<div class="unit"><h3>' + esc(u.name || ('Unit ' + u.unit)) + '</h3><div class="lessons">';
+        (u.lessons || []).forEach(function(l){
+          var label = l.title || l.key;
+          var kind = l.kind_cn || l.kind || '';
+          var dur = l.duration ? (Math.round(l.duration) + ' 秒') : '';
+          html += '<a class="lesson" href="/index.html?tb=' + encodeURIComponent(l.key) + '">' +
+                    '<span class="t">' + esc(label) + '</span>' +
+                    '<span class="k">' + esc(kind) + (dur ? ' · ' + dur : '') + '</span>' +
+                  '</a>';
+        });
+        html += '</div></div>';
+      });
+      sec.innerHTML = html;
+      listEl.appendChild(sec);
+    });
+  }
+})();
+</script>
+</body>
+</html>

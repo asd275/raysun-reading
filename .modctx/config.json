@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "project": "raysun",
+  "rules": {
+    "requireAckForBreaking": true,
+    "failOnStaleContext": true,
+    "contextBudgetChars": 6000
+  }
+}

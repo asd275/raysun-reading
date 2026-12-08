@@ -1,0 +1,11 @@
+{
+  "name": "notice",
+  "version": "1.0.0",
+  "description": "Raysun 教师-学生消息推送与实时聊天云函数",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "@cloudbase/node-sdk": "^3.4.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

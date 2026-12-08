@@ -1,0 +1,14 @@
+{
+  "name": "account",
+  "version": "1.0.0",
+  "description": "Raysun Reading 会话记忆管理 + 教师端数据接口",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3",
+    "axios": "^1.6.0",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "tencentcloud-sdk-nodejs": "^4.0.0",
+    "cos-nodejs-sdk-v5": "^2.14.6"
+  }
+}
